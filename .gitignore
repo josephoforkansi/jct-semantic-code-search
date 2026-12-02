@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+eval_results/
+.jct_cache/
+# Test and coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+pytest-results.xml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Editor and OS artifacts
+.DS_Store
+Thumbs.db
+
+.pytest_cache/
+
