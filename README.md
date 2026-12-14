@@ -331,6 +331,4 @@ reported results together when documenting an experiment.
 
 ## License
 
-A license has not been included in this repository snapshot. Do not
-assume that the project is licensed for redistribution until a license
-is selected and added.
+A license has not been included yet in this repository snapshot.
