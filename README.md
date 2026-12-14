@@ -82,15 +82,25 @@ tested independently.
 
 ## Screenshots
 
-Add screenshots from the actual application here as the project UI is
-captured. Recommended screenshots:
+The following screenshots show the actual JCT branding and application interfaces.
 
--   Terminal Command Center dashboard
--   Desktop Command Center
--   A natural-language search with its retrieved code results
+### JCT Python branding
 
-Use real JCT screenshots rather than illustrative or mock application
-images.
+![JCT Python semantic code intelligence branding](images/jct-python-brand.png)
+
+### Terminal Command Center
+
+![JCT terminal Command Center dashboard](images/terminal-command-center.png)
+
+### Natural-language search results
+
+![JCT terminal natural-language search results](images/terminal-search-results.png)
+
+### Desktop Command Center
+
+![JCT desktop Command Center](images/desktop-command-center.png)
+
+The screenshot files are stored in the repository's `images/` directory. Keep these relative paths intact when viewing the rendered document or the README on GitHub.
 
 ## Requirements
 
@@ -258,7 +268,7 @@ as directly comparable without checking their methodology.
 
 ## Repository layout
 
-``` text
+```text
 .
 ├── src/jct/                 # JCT implementation
 │   ├── api.py               # Programmatic search interface
@@ -276,6 +286,11 @@ as directly comparable without checking their methodology.
 ├── demo_codebase/           # Small example Python project
 ├── eval_benchmarks/         # Benchmark queries and source examples
 ├── docs/                    # Documentation, reports, and demo runbook
+├── images/                  # README screenshots and project images
+│   ├── jct-python-brand.png
+│   ├── terminal-command-center.png
+│   ├── terminal-search-results.png
+│   └── desktop-command-center.png
 ├── .github/workflows/       # Automated test workflow
 ├── pyproject.toml           # Package metadata and dependencies
 └── uv.lock                  # uv dependency lockfile
