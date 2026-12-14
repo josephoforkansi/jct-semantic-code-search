@@ -191,3 +191,15 @@ def test_run_interactive_search_action_repeats_search(monkeypatch, tmp_path):
     monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
     assert cli.run_interactive() == 0
     assert calls == [True, True]
+
+
+def test_run_interactive_opens_live_monitor_then_quits(monkeypatch):
+    calls = []
+    answers = iter(["6", "q"])
+    monkeypatch.setattr(cli, "display_banner", lambda: None)
+    monkeypatch.setattr(cli, "display_main_menu", lambda: None)
+    monkeypatch.setattr(cli, "display_live_system_status", lambda: calls.append("live"))
+    monkeypatch.setattr(cli, "display_success", lambda message: None)
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+    assert cli.run_interactive() == 0
+    assert calls == ["live"]

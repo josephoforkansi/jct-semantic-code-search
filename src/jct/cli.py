@@ -24,6 +24,7 @@ from jct.terminal import (
     display_error,
     display_help,
     display_main_menu,
+    display_live_system_status,
     display_markdown_with_code,
     display_no_results,
     display_original_query,
@@ -953,6 +954,10 @@ def run_interactive() -> int:
             continue
 
         # Option 5: Settings information.
+        if choice == "6":
+            display_live_system_status()
+            continue
+
         if choice == "5":
             display_warning(
                 "Search settings currently use the default top 5 results "
@@ -968,7 +973,7 @@ def run_interactive() -> int:
         elif choice == "2":
             source_path = _choose_source(required_kind="zip")
         else:
-            display_error("Please enter 1, 2, 3, 4, 5, or Q.")
+            display_error("Please enter 1, 2, 3, 4, 5, 6, or Q.")
             continue
 
         if source_path is None:

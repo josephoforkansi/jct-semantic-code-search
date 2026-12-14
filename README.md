@@ -48,7 +48,7 @@ The first use of the embedding model may require downloading model files. Subseq
 
 ## Run JCT
 
-Start the interactive interface:
+Launch the JCT Command Center terminal interface:
 
 ```bash
 uv run jct
@@ -170,3 +170,35 @@ For a reproducible project snapshot, use a versioned Git tag and retain the corr
 ## License
 
 A license has not been included in this repository snapshot. Do not assume that the project is licensed for redistribution until a license is selected and added.
+
+## JCT Command Center (live preview)
+
+The interactive `uv run jct` experience includes a redesigned Rich dashboard with
+semantic-search subsystem indicators, a natural-language search prompt, a feature
+panel, a live system snapshot, and recent runtime activity. Select **6 — System
+status (live)** to open the periodically refreshed monitor.
+
+The monitor reads CPU and physical-memory metrics using the Python standard
+library on supported Windows/Linux systems and checks JCT's private Ollama API
+at `127.0.0.1:11435`. Ollama is reported as on-demand when the managed runtime is
+not currently running; JCT does not start it just to draw the dashboard.
+
+The 10-second silent cobra startup animation and its existing artwork are retained.
+
+## JCT Desktop Command Center
+
+JCT includes an optional graphical desktop experience that preserves the
+existing terminal commands and uses the same semantic-search/indexing engine.
+
+```powershell
+uv sync --all-extras
+uv run jct-desktop
+```
+
+The desktop app plays the existing silent 10-second cobra startup animation,
+then opens the graphical Command Center. Select a Python project folder or ZIP
+archive to index it, search using natural-language descriptions, and use the
+local Ollama assistant. The original terminal interface remains available via
+`uv run jct` and the `jct setup` / `jct search` commands.
+
+See [docs/DESKTOP_COMMAND_CENTER.md](docs/DESKTOP_COMMAND_CENTER.md) for details.
