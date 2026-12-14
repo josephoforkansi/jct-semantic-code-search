@@ -1,3 +1,4 @@
+
 import argparse
 import os
 import zipfile
@@ -145,6 +146,9 @@ def index_zip(
                 archive.infolist(),
                 key=lambda item: item.filename,
             ):
+                if not member.filename:
+                    continue
+
                 if member.is_dir():
                     continue
 
