@@ -446,7 +446,7 @@ class JCTWindow(QMainWindow):
     def refresh_system(self) -> None:
         try:
             import psutil
-            cpu = int(psutil.cpu_percent(interval=None))
+            cpu = round(psutil.cpu_percent(interval=None))
             mem = psutil.virtual_memory()
             self.cpu_label.setText(f"CPU     {cpu}%")
             self.cpu_bar.setValue(cpu)
