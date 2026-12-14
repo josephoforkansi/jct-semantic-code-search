@@ -10,6 +10,8 @@ dependencies = [
     "numpy",
     "colorama",
     "rich>=14.3.3",
+    "PySide6>=6.7",
+    "psutil>=5.9",
 ]
 
 [project.optional-dependencies]
@@ -20,6 +22,7 @@ dev = [
 
 [project.scripts]
 jct = "jct.cli:main"
+jct-desktop = "jct.desktop:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -51,3 +54,7 @@ dev = [
     "mypy>=2.4.0",
     "types-colorama>=0.4.15.20260508",
 ]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/jct/assets/cobra_startup_frames.json.gz" = "jct/assets/cobra_startup_frames.json.gz"
+"src/jct/assets/cobra_hero.png" = "jct/assets/cobra_hero.png"

@@ -119,3 +119,58 @@ def test_display_original_and_alternatives_delegates(monkeypatch):
     monkeypatch.setattr(terminal, "display_reformulated_queries", lambda items: calls.append(("alternatives", items)))
     terminal.display_original_and_alternatives("original", ["one"])
     assert calls == [("original", "original"), ("alternatives", ["one"])]
+
+
+
+def test_command_center_panel_shows_subsystem_status():
+    panel = terminal._command_center_panel()
+    from io import StringIO
+    output = StringIO()
+    Console(file=output, force_terminal=False).print(panel)
+    rendered = output.getvalue()
+    assert "JCT COMMAND CENTER" in rendered
+    assert "OLLAMA" in rendered and "EMBEDDINGS" in rendered
+
+
+def test_cobra_startup_asset_contains_ten_seconds_of_frames():
+    import gzip
+    import json
+    from pathlib import Path
+
+    asset = Path(terminal.__file__).parent / "assets" / "cobra_startup_frames.json.gz"
+    with gzip.open(asset, "rt", encoding="utf-8") as stream:
+        frames = json.load(stream)
+    assert len(frames) == 100
+    assert all("▀" in frame for frame in frames)
+
+
+def test_cobra_startup_skips_noninteractive_terminal():
+    assert terminal._play_cobra_startup() is False
+
+
+def test_live_system_snapshot_reports_expected_fields(monkeypatch):
+    monkeypatch.setattr(terminal, "_ollama_is_online", lambda: True)
+    snapshot = terminal._system_snapshot()
+    assert snapshot["ollama"] is True
+    assert "timestamp" in snapshot
+    assert "cpu" in snapshot and "memory" in snapshot
+
+
+def test_live_monitor_panel_shows_runtime_status():
+    from io import StringIO
+    output = StringIO()
+    snapshot = {"timestamp": "12:00:00", "ollama": True, "cpu": 12.0, "memory": {"used_gb": 2.0, "total_gb": 8.0, "percent": 25.0}}
+    Console(file=output, force_terminal=False).print(terminal._live_system_panel(snapshot))
+    rendered = output.getvalue()
+    assert "LIVE SYSTEM" in rendered
+    assert "OLLAMA" in rendered and "ONLINE" in rendered
+
+
+def test_main_menu_includes_live_monitor(monkeypatch):
+    from io import StringIO
+    output = StringIO()
+    monkeypatch.setattr(terminal, "console", Console(file=output, force_terminal=False, color_system=None, width=180))
+    terminal.display_main_menu()
+    rendered = output.getvalue()
+    assert "System status (live)" in rendered
+    assert "FEATURES" in rendered
